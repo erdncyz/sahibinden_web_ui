@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<suite name="AccuWeather Test Suite" parallel="tests" thread-count="2">
+    
+    <!-- Test for Emulator 1 -->
+    <test name="Emulator1_Tests" parallel="methods" thread-count="1">
+        <parameter name="deviceName" value="Android Emulator 1"/>
+        <parameter name="udid" value="emulator-5554"/>
+        <parameter name="port" value="4723"/>
+        <classes>
+            <class name="com.accuweather.test.Case1Test"/>
+        </classes>
+    </test>
+    
+    <!-- Test for Emulator 2 -->
+    <test name="Emulator2_Tests" parallel="methods" thread-count="1">
+        <parameter name="deviceName" value="Android Emulator 2"/>
+        <parameter name="udid" value="emulator-5556"/>
+        <parameter name="port" value="4724"/>
+        <classes>
+            <class name="com.accuweather.test.Case2Test"/>
+        </classes>
+    </test>
+    
+</suite>

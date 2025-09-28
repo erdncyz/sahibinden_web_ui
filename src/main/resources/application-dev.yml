@@ -1,0 +1,37 @@
+# Development environment configuration
+accuweather:
+  api:
+    base-url: https://dataservice.accuweather.com
+    api-key: ${ACCUWEATHER_API_KEY:demo-key}
+    timeout: 30000
+    retry-attempts: 3
+
+appium:
+  server-url: http://localhost:4723/wd/hub
+  platform-name: Android
+  device-name: Android Emulator
+  automation-name: UiAutomator2
+  app-path: /path/to/accuweather.apk
+  new-command-timeout: 300
+  auto-grant-permissions: true
+  no-reset: false
+
+spring:
+  application:
+    name: accuweather-test-automation
+
+logging:
+  level:
+    com.accuweather: DEBUG
+    org.springframework: INFO
+    io.appium: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+
+server:
+  port: 8080
+
+# Reporting configuration
+reporting:
+  local:
+    path: /tmp/reports

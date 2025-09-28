@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sahibinden.com Test Automation Case Study</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #000;
+            background: #ffd700;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            background: white;
+            border-radius: 8px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            border: 1px solid #e9ecef;
+        }
+        
+        .header h1 {
+            color: #000;
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        .header .subtitle {
+            color: #000;
+            font-size: 1.2em;
+            margin-bottom: 20px;
+        }
+        
+        .badge {
+            display: inline-block;
+            background: #d2691e;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-size: 0.9em;
+            margin: 4px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .badge:hover {
+            background: #b8860b;
+        }
+        
+        .content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border: 1px solid #e9ecef;
+        }
+        
+        .card:hover {
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .card h2 {
+            color: #000;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            font-weight: 600;
+        }
+        
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .feature-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid #e9ecef;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+            color: #000;
+        }
+        
+        .feature-list li:hover {
+            background: #f8f9fa;
+            padding-left: 10px;
+        }
+        
+        .feature-list li:before {
+            content: "✓";
+            margin-right: 10px;
+            color: #d2691e;
+            font-weight: bold;
+        }
+        
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .tech-item {
+            background: #f8f9fa;
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-size: 0.9em;
+            color: #495057;
+            border: 1px solid #e9ecef;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .tech-item:hover {
+            background: #d2691e;
+            color: white;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .stat-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.4s ease;
+            animation: statCardFloat 3s ease-in-out infinite;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-8px) scale(1.05);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.15);
+        }
+        
+        @keyframes statCardFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+        }
+        
+        .stat-number {
+            font-size: 3em;
+            font-weight: 800;
+            background: linear-gradient(45deg, #667eea, #764ba2, #f093fb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 15px;
+            animation: numberPulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes numberPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .stat-label {
+            color: #7f8c8d;
+            font-size: 1.1em;
+        }
+        
+        .cta-section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn {
+            display: inline-block;
+            background: #d2691e;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            margin: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover {
+            background: #b8860b;
+        }
+        
+        .project-structure {
+            grid-column: 1 / -1;
+        }
+        
+        .structure-tree {
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            line-height: 1.8;
+        }
+        
+        .folder {
+            margin: 8px 0;
+            color: #000;
+            font-weight: 600;
+        }
+        
+        .folder i {
+            margin-right: 8px;
+            color: #d2691e;
+        }
+        
+        .subfolder {
+            margin-left: 20px;
+            border-left: 2px solid rgba(102, 126, 234, 0.2);
+            padding-left: 15px;
+        }
+        
+        .file {
+            margin: 5px 0;
+            color: #000;
+            font-size: 0.9em;
+        }
+        
+        .file i {
+            margin-right: 8px;
+            color: #d2691e;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 20px;
+            background: rgba(102, 126, 234, 0.05);
+            border-radius: 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .stat-item:hover {
+            background: rgba(102, 126, 234, 0.1);
+            transform: translateY(-3px);
+        }
+        
+        .stat-icon {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        
+        .stat-value {
+            font-size: 1.8em;
+            font-weight: 700;
+            color: #d2691e;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 0.9em;
+            color: #000;
+            font-weight: 500;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #000;
+        }
+        
+        @media (max-width: 768px) {
+            .content {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 Sahibinden.com Test Automation Case Study</h1>
+            <p class="subtitle">AccuWeather API ve Mobil Uygulama Entegrasyonu ile Test Otomasyonu Projesi</p>
+            <div>
+                <div class="cta-section">
+                    <h2>📚 Projeyi İnceleyin</h2>
+                    <p>Bu case study, test otomasyonu alanındaki teknik yetkinlikleri ve best practice'leri göstermektedir.</p>
+                    <a href="https://github.com/erdncyz/accuweather_java" class="btn" target="_blank">🔗 GitHub Repository</a>
+                    <a href="https://github.com/erdncyz/accuweather_java#readme" class="btn" target="_blank">📖 Detaylı Dokümantasyon</a>
+                </div>
+                <span class="badge">Spring Boot</span>
+                <span class="badge">Selenium</span>
+                <span class="badge">JUnit5</span>
+                <span class="badge">Maven</span>
+                <span class="badge">Docker</span>
+                <span class="badge">Java</span>
+                <span class="badge">Appium</span>
+            </div>
+        </div>
+        
+        <div class="content">
+            <div class="card">
+                <h2>🏗️ Test Otomasyon Proje Alt Yapısı</h2>
+                <ul class="feature-list">
+                    <li><strong>Spring Boot</strong> - Application Framework</li>
+                    <li><strong>Selenium</strong> - Web Test Automation</li>
+                    <li><strong>JUnit5</strong> - Test Framework</li>
+                    <li><strong>Maven</strong> - Build Management</li>
+                    <li><strong>Docker</strong> - Containerization</li>
+                    <li><strong>Java</strong> - Programming Language</li>
+                    <li><strong>Appium</strong> - Mobile Test Automation</li>
+                    <li><strong>OOP Principles</strong> - Object-Oriented Programming</li>
+                    <li><strong>Design Patterns</strong> - Architectural Patterns</li>
+                </ul>
+            </div>
+            
+            <div class="card">
+                <h2>🌐 AccuWeather API Kullanımı</h2>
+                <ul class="feature-list">
+                    <li><strong>API Key</strong> - AccuWeather API erişimi için gerekli</li>
+                    <li><strong>Farklı Senaryolar</strong> - Çeşitli test durumları için API çağrıları</li>
+                    <li><strong>UI Test Entegrasyonu</strong> - API verilerinin UI testlerinde kullanımı</li>
+                    <li><strong>Data Validation</strong> - API ve UI arasında veri doğrulama</li>
+                    <li><strong>Real-time Data</strong> - Gerçek zamanlı hava durumu verileri</li>
+                </ul>
+            </div>
+        </div>
+            
+            <div class="card project-structure">
+                <h2>🏗️ Proje Yapısı</h2>
+                <div class="structure-tree">
+                    <div class="folder">
+                        <i class="fas fa-folder"></i>
+                        <span>src/</span>
+                        <div class="subfolder">
+                            <div class="folder">
+                                <i class="fas fa-folder"></i>
+                                <span>main/java/com/accuweather/</span>
+                                <div class="subfolder">
+                                    <div class="file"><i class="fas fa-file-code"></i> config/ - API ve WebClient konfigürasyonu</div>
+                                    <div class="file"><i class="fas fa-file-code"></i> controller/ - REST API endpoints</div>
+                                    <div class="file"><i class="fas fa-file-code"></i> model/ - Data transfer objects</div>
+                                    <div class="file"><i class="fas fa-file-code"></i> service/ - Business logic ve API services</div>
+                                    <div class="file"><i class="fas fa-file-code"></i> TestAutomationApplication.java</div>
+                                </div>
+                            </div>
+                            <div class="folder">
+                                <i class="fas fa-folder"></i>
+                                <span>test/java/com/accuweather/</span>
+                                <div class="subfolder">
+                                    <div class="file"><i class="fas fa-file-code"></i> page/ - Page Object Model sınıfları</div>
+                                    <div class="file"><i class="fas fa-file-code"></i> test/ - Test senaryoları</div>
+                                    <div class="file"><i class="fas fa-file-code"></i> util/ - Utility sınıfları</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="folder">
+                        <i class="fas fa-folder"></i>
+                        <span>test/resources/</span>
+                        <div class="subfolder">
+                            <div class="file"><i class="fas fa-file-code"></i> testng.xml - TestNG konfigürasyonu</div>
+                            <div class="file"><i class="fas fa-file-code"></i> application-*.yml - Environment konfigürasyonları</div>
+                        </div>
+                    </div>
+                    <div class="file"><i class="fas fa-file-code"></i> pom.xml - Maven dependencies</div>
+                    <div class="file"><i class="fas fa-file-code"></i> Dockerfile - Container configuration</div>
+                    <div class="file"><i class="fas fa-file-code"></i> README.md - Comprehensive documentation</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="content">
+            <div class="card">
+                <h2>📱 Case 1: En Sıcak Gün Analizi</h2>
+                <ul class="feature-list">
+                    <li><strong>Uygulama Başlatma</strong> - AccuWeather APK çalıştırma</li>
+                    <li><strong>API Endpoint</strong> - http://dataservice.accuweather.com/forecasts/v1/</li>
+                    <li><strong>En Sıcak Gün</strong> - Forecast verilerinden en yüksek sıcaklık bulma</li>
+                    <li><strong>Detaylı Karşılaştırma</strong> - Uygulamada gösterilen değerlerle API verilerini karşılaştırma</li>
+                    <li><strong>Data Validation</strong> - Sıcaklık, nem, rüzgar gibi parametrelerin doğrulanması</li>
+                </ul>
+            </div>
+            
+            <div class="card">
+                <h2>🌍 Case 2: New York Current Conditions</h2>
+                <ul class="feature-list">
+                    <li><strong>Uygulama Başlatma</strong> - AccuWeather APK çalıştırma</li>
+                    <li><strong>Lokasyon Girişi</strong> - "New York" lokasyonu arama</li>
+                    <li><strong>API Endpoint</strong> - http://dataservice.accuweather.com/currentconditions/</li>
+                    <li><strong>Current Conditions</strong> - Mevcut hava durumu verilerini alma</li>
+                    <li><strong>UI vs API</strong> - Mobil uygulama ile API verilerinin karşılaştırılması</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="content">
+            <div class="card">
+                <h2>🛠️ Teknik Stack</h2>
+                <div class="tech-stack">
+                    <span class="tech-item">Java</span>
+                    <span class="tech-item">Spring Boot</span>
+                    <span class="tech-item">Selenium</span>
+                    <span class="tech-item">JUnit5</span>
+                    <span class="tech-item">Maven</span>
+                    <span class="tech-item">Docker</span>
+                    <span class="tech-item">Appium</span>
+                    <span class="tech-item">OOP</span>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h2>🏗️ Architecture Patterns</h2>
+                <ul class="feature-list">
+                    <li>Page Object Model (POM)</li>
+                    <li>Builder Pattern</li>
+                    <li>Strategy Pattern</li>
+                    <li>Factory Pattern</li>
+                    <li>Dependency Injection</li>
+                    <li>Clean Code Principles</li>
+                </ul>
+            </div>
+        </div>
+                
+        <div class="footer">
+            <p><strong>Geliştirici:</strong> Erdinç Yılmaz | <strong>Case Study:</strong> Sahibinden.com Yazılım Otomasyon | <strong>Tarih:</strong> Kasım 2024</p>
+        </div>
+    </div>
+</body>
+</html>
