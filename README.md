@@ -39,6 +39,3 @@ Bu proje, AccuWeather API entegrasyonu ve mobil uygulama test otomasyonu ile ilg
 ## 👨‍💻 Geliştirici
 
 **Erdinç Yılmaz** - Sahibinden.com Yazılım Otomasyon Case Study
-
----
-*Kasım 2024*
